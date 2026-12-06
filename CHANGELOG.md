@@ -1,0 +1,8 @@
+# Website change log
+
+## 2026-12-05 — Phase 1 KPI reconciliation (proposed release)
+- Align strategic targets and definitions with September 2026 Student Affairs scorecard and KPI announcement.
+- Replace unsupported headline actuals with validation notices; remove illustrative department utilization rows and related chart data.
+- Clarify department nomenclature; correct initiative count and identify the four scorecard projects.
+- Add KPI data dictionary and scorecard alignment to roadmap.
+- Production merge and deployment pending explicit approval. Other Phase 1 privacy, consent, governance and grant changes are outside this KPI-only release.
