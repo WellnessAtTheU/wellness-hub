@@ -18,3 +18,9 @@
 - Consolidated SI-22 and SI-23 into Risk Mitigation & Communicable Disease Response; status In Progress. Preserved the former initiative reference in the consolidated card and repository history.
 - Added Campus Postvention Committee (provisional website ID SI-30), In Progress, linked to the broader Suicide Prevention Task Force and CREST-supported postvention planning.
 - Published-scope initiative count remains 26. Internal source materials and incident-specific information were not added. Production merge pending editorial approval.
+
+## 2026-12-06 — Historical utilization and HMHI collaboration (proposed release)
+- Restore report-supported FY25 estimated interaction headline, Spring 2025 KPI baselines and FY24–FY25 departmental comparisons. Preserve current strategic targets and distinct measures.
+- Identify FY2026–27 Engagement & Utilization Tracker as current reporting source; withhold unvalidated current actuals and retain historical CRS separately.
+- Add Huntsman Mental Health Institute Collaboration as In Progress (provisional SI-31), with upcoming meeting and next steps pending. Update initiative count to 27; retain other initiative statuses.
+- No source workbooks or reports uploaded. Final editorial approval required before merge.
