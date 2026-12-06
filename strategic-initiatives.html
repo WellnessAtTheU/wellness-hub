@@ -359,6 +359,7 @@ const initiatives = [
   {
     n: "01",
     name: "EmpowerEd Health Literacy",
+    scorecard: true,
     overview: "Scalable health literacy course evolving from pilot to integrated first-year learning experience.",
     goal: "Increase student health literacy and early engagement with wellness resources.",
     components: "Instructional design vendor; enhanced UX; Undergraduate Studies & FYE collaboration. Contract signed; awaiting kickoff.",
@@ -491,6 +492,7 @@ const initiatives = [
   {
     n: "12",
     name: "Suicide Prevention Task Force",
+    scorecard: true,
     overview: "Campus-wide task force for prevention, intervention, and postvention.",
     goal: "Strengthen coordinated suicide prevention and response across the institution.",
     components: "Three workstreams; volunteer engagement; backbone leadership.",
@@ -539,6 +541,7 @@ const initiatives = [
   {
     n: "16",
     name: "Spiritual Wellness Program",
+    scorecard: true,
     overview: "Integration of spiritual well-being into the SH&W ecosystem — supporting meaning-making, reflection, resilience, and connection across diverse faith and secular identities.",
     goal: "Normalize spiritual wellness as a core dimension of well-being. Increase accessible, inclusive opportunities for reflection, belonging, meaning-making, and purpose.",
     components: "Program development and expansion; workshops and small-group offerings; cross-department collaboration; referral pathway alignment.",
@@ -563,6 +566,7 @@ const initiatives = [
   {
     n: "18",
     name: "Incoming Student Wellness Assessment",
+    scorecard: true,
     overview: "Early assessment identifying needs and linking incoming students to care during orientation. Now in active use across the division.",
     goal: "Support early intervention and forecasting.",
     components: "12–13 yes/no questions covering health, mental health, financial aid, financial wellness, disability. Student version + parent version. Centralized response routing through peer navigators.",
@@ -691,7 +695,7 @@ function renderCards(filter = 'all') {
       <div class="card-inner">
         <div class="card-front">
           <div class="card-num">${init.n}</div>
-          <div class="card-name">${init.name}</div>
+          <div class="card-name">${init.name}</div>${init.scorecard ? '<div style="font-size:11px;font-weight:600;margin:6px 0;">Student Affairs · Optimize Health &amp; Wellness Access</div>' : ''}
           <div class="card-overview">${init.overview}</div>
           <div class="card-meta">
             <span class="status-badge status-${init.status}">${init.statusLabel}</span>
