@@ -6,3 +6,15 @@
 - Clarify department nomenclature; correct initiative count and identify the four scorecard projects.
 - Add KPI data dictionary and scorecard alignment to roadmap.
 - Production merge and deployment pending explicit approval. Other Phase 1 privacy, consent, governance and grant changes are outside this KPI-only release.
+
+## 2026-12-05 — Strategic initiatives content reconciliation (proposed release)
+- Reconciled existing initiative summaries and status labels with the latest initiative tracker; retained the 26-item published scope and four scorecard designations.
+- Updated high-level implementation timelines and clarified completed milestones versus ongoing services.
+- Replaced conflicting referral consent terminology with neutral policy-aligned wording.
+- Production merge and deployment pending editorial approval.
+- Incorporated AVP status corrections: risk mitigation and communicable disease response on track; basic needs coordination and multidisciplinary care in progress. Clarified pending basic needs decision and CREST-supported case manager recruitment milestone.
+
+## 2026-12-06 — AVP initiative consolidation (proposed release)
+- Consolidated SI-22 and SI-23 into Risk Mitigation & Communicable Disease Response; status In Progress. Preserved the former initiative reference in the consolidated card and repository history.
+- Added Campus Postvention Committee (provisional website ID SI-30), In Progress, linked to the broader Suicide Prevention Task Force and CREST-supported postvention planning.
+- Published-scope initiative count remains 26. Internal source materials and incident-specific information were not added. Production merge pending editorial approval.
