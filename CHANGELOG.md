@@ -24,3 +24,7 @@
 - Identify FY2026–27 Engagement & Utilization Tracker as current reporting source; withhold unvalidated current actuals and retain historical CRS separately.
 - Add Huntsman Mental Health Institute Collaboration as In Progress (provisional SI-31), with upcoming meeting and next steps pending. Update initiative count to 27; retain other initiative statuses.
 - No source workbooks or reports uploaded. Final editorial approval required before merge.
+
+## 2026-12-06 — Roadmap HMHI status alignment (proposed release)
+- Align the existing Huntsman Mental Health Institute Collaboration roadmap card with SI-31 and AVP direction: In Progress, coordination meeting planned for the week of December 7, 2026, outcomes and next steps pending.
+- Retain the Treatment pillar and identify previously described collaboration areas as potential, not confirmed commitments. No other initiative status changes. Production merge pending editorial approval.
