@@ -6,3 +6,9 @@
 - Clarify department nomenclature; correct initiative count and identify the four scorecard projects.
 - Add KPI data dictionary and scorecard alignment to roadmap.
 - Production merge and deployment pending explicit approval. Other Phase 1 privacy, consent, governance and grant changes are outside this KPI-only release.
+
+## 2026-12-05 — Strategic initiatives content reconciliation (proposed release)
+- Reconciled existing initiative summaries and status labels with the latest initiative tracker; retained the 26-item published scope and four scorecard designations.
+- Updated high-level implementation timelines and clarified completed milestones versus ongoing services.
+- Replaced conflicting referral consent terminology with neutral policy-aligned wording.
+- Production merge and deployment pending editorial approval.
