@@ -28,3 +28,7 @@
 ## 2026-12-06 — Roadmap HMHI status alignment (proposed release)
 - Align the existing Huntsman Mental Health Institute Collaboration roadmap card with SI-31 and AVP direction: In Progress, coordination meeting planned for the week of December 7, 2026, outcomes and next steps pending.
 - Retain the Treatment pillar and identify previously described collaboration areas as potential, not confirmed commitments. No other initiative status changes. Production merge pending editorial approval.
+
+## 2026-12-06 — Roadmap strategic overview refinement (proposed release)
+- Simplify the HMHI collaboration roadmap card to a strategic overview under the Treatment pillar, removing operational status, meeting timing, and follow-up details.
+- Retain implementation tracking in the Strategic Initiatives page and Asana. No other initiative changes. Production merge pending editorial approval.
