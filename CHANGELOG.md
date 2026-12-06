@@ -13,3 +13,8 @@
 - Replaced conflicting referral consent terminology with neutral policy-aligned wording.
 - Production merge and deployment pending editorial approval.
 - Incorporated AVP status corrections: risk mitigation and communicable disease response on track; basic needs coordination and multidisciplinary care in progress. Clarified pending basic needs decision and CREST-supported case manager recruitment milestone.
+
+## 2026-12-06 — AVP initiative consolidation (proposed release)
+- Consolidated SI-22 and SI-23 into Risk Mitigation & Communicable Disease Response; status In Progress. Preserved the former initiative reference in the consolidated card and repository history.
+- Added Campus Postvention Committee (provisional website ID SI-30), In Progress, linked to the broader Suicide Prevention Task Force and CREST-supported postvention planning.
+- Published-scope initiative count remains 26. Internal source materials and incident-specific information were not added. Production merge pending editorial approval.
