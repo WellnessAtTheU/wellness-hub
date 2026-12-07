@@ -379,7 +379,7 @@
       <table class="alignment-table" id="alignment-map"><caption style="position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;">Strategic initiatives by student need and primary KPI</caption></table>
     </div>
     <div class="map-legend" id="map-legend" aria-label="Status legend"></div>
-    <p>* KPI proposed; not yet set in the 2024–27 plan. Postvention and HMHI primary alignment is proposed for review. The three added initiatives show alignment pending until their classifications are confirmed.</p>
+    <p>* KPI proposed; not yet set in the 2024–27 plan. Postvention and HMHI primary alignment is proposed for review.</p>
   </div>
 </section>
 
@@ -927,11 +927,11 @@ const initiatives = [
     "components": "See the division’s initiative tracker for project details.",
     "timeline": "To be confirmed.",
     "needs": "To be confirmed.",
-    "kpi": "Alignment pending.",
+    "kpi": "Culture of Care Score",
     "shortName": "Standard Operating Procedures",
-    "primaryKpi": "pending",
-    "studentNeed": "pending",
-    "strategy2030": "Pending",
+    "primaryKpi": "care",
+    "studentNeed": "access",
+    "strategy2030": "Promote Wellbeing",
     "primaryProposed": false,
     "statusGroup": "ontrack"
   },
@@ -943,11 +943,11 @@ const initiatives = [
     "components": "Participation tracking and rewards work is underway through Campus Connect and Medicat.",
     "timeline": "To be confirmed.",
     "needs": "To be confirmed.",
-    "kpi": "Alignment pending.",
+    "kpi": "Support Services Utilization Rates",
     "shortName": "Wellness Participation Tracking & Rewards",
-    "primaryKpi": "pending",
-    "studentNeed": "pending",
-    "strategy2030": "Pending",
+    "primaryKpi": "utilization",
+    "studentNeed": "belonging",
+    "strategy2030": "Promote Wellbeing",
     "primaryProposed": false,
     "statusGroup": "progress"
   },
@@ -959,11 +959,11 @@ const initiatives = [
     "components": "See the division’s initiative tracker for project details.",
     "timeline": "Ongoing.",
     "needs": "To be confirmed.",
-    "kpi": "Alignment pending.",
+    "kpi": "Support Services Utilization Rates",
     "shortName": "Staffing Vacancies & Capacity Concerns",
-    "primaryKpi": "pending",
-    "studentNeed": "pending",
-    "strategy2030": "Pending",
+    "primaryKpi": "utilization",
+    "studentNeed": "access",
+    "strategy2030": "Promote Wellbeing",
     "primaryProposed": false,
     "statusGroup": "progress"
   },
@@ -994,12 +994,12 @@ const initiatives = [
 const grid = document.getElementById('cards-grid');
 const countPill = document.getElementById('initiative-count');
 const statusLabels = {completed:'Complete',closed:'Closed',ontrack:'On Track',progress:'In Progress',hold:'On Hold',needsupdate:'Needs Update',atrisk:'At Risk',unrated:'Unrated'};
-const needLabels = {pathways:'Creating Proactive & Personalized Pathways',belonging:'Revitalizing Engagement & Student Belonging',access:'Optimizing Health & Wellness Access',pending:'Alignment pending'};
-const kpiLabels = {wellbeing:'Wellbeing Self-Perception',climate:'Campus Climate',care:'Culture of Care',utilization:'Utilization',allfour:'All four KPIs',pending:'Alignment pending'};
+const needLabels = {pathways:'Creating Proactive & Personalized Pathways',belonging:'Revitalizing Engagement & Student Belonging',access:'Optimizing Health & Wellness Access'};
+const kpiLabels = {wellbeing:'Wellbeing Self-Perception',climate:'Campus Climate',care:'Culture of Care',utilization:'Utilization',allfour:'All four KPIs'};
 const options = {
   status:[['all','All'],['completed','Complete'],['closed','Closed'],['ontrack','On Track'],['progress','In Progress'],['hold','On Hold'],['needsupdate','Needs Update'],['atrisk','At Risk'],['unrated','Unrated'],['moved','Moved out of SH&W']],
-  need:[['all','All'],['pathways','Pathways'],['belonging','Engagement & Belonging'],['access','Health & Wellness Access'],['pending','Alignment pending']],
-  kpi:[['all','All'],['wellbeing','Wellbeing'],['climate','Climate'],['care','Culture of Care'],['utilization','Utilization'],['allfour','All four'],['pending','Alignment pending']]
+  need:[['all','All'],['pathways','Pathways'],['belonging','Engagement & Belonging'],['access','Health & Wellness Access']],
+  kpi:[['all','All'],['wellbeing','Wellbeing'],['climate','Climate'],['care','Culture of Care'],['utilization','Utilization'],['allfour','All four']]
 };
 const filterNames = {status:'Status',need:'Student Need',kpi:'KPI'};
 const filters = {status:'all',need:'all',kpi:'all'};
