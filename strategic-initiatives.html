@@ -262,6 +262,8 @@
   .status-ontrack,.status-progress { background:var(--status-ontrack); color:white; }
   .status-hold { background:var(--status-hold); color:#3F4A50; }
   .status-needsupdate { background:var(--status-needs); color:var(--sa-ink); }
+  .status-atrisk,.filter-btn[data-filter-group="status"][data-filter="atrisk"].active { background:var(--sa-red); color:white; }
+  .status-unrated,.filter-btn[data-filter-group="status"][data-filter="unrated"].active { background:#5C5751; color:white; }
   .sight-flow { display:grid; grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr); gap:6px; align-items:stretch; margin-top:16px; }
   .sight-box { padding:13px; background:var(--sa-paper); border:1px solid var(--soft); border-top:4px solid var(--sa-red); border-radius:8px; min-width:0; overflow-wrap:anywhere; }
   .sight-box h3 { font-size:14px; color:var(--sa-ink); margin-bottom:6px; }
@@ -348,11 +350,11 @@
 <section class="alignment-section" aria-labelledby="where-heading">
   <div class="alignment-panel">
     <h2 id="where-heading">Where We Are: Oct 21 baseline → Dec 7, 2026</h2>
-    <p>Current published portfolio, following leadership corrections through December 7. Transferred initiatives count as completed handoffs. Live In Progress initiatives are grouped with On Track for the four-status alignment view; this is a display grouping, not a new health assessment.</p>
+    <p>Current roster and status ratings from the SH&amp;W Strategic Initiatives Hub in Asana. Transfers count as completed handoffs. SI-23 Communicable Disease Response Infrastructure is retained as a historical record in Asana and appears on this site within SI-22 Risk Mitigation &amp; Communicable Disease Response.</p>
     <div class="stat-tiles" id="alignment-stats"></div>
     <p id="alignment-needs"></p>
     <div id="alignment-bars"></div>
-    <p><strong>December 4 tracker snapshot:</strong> 9 complete or handed off · 11 on track · 1 needs update · 6 on hold. Subsequent updates consolidated Risk Mitigation and Communicable Disease Response, resumed active work and added Postvention and HMHI. The current live portfolio is authoritative.</p>
+    <p><strong>December 4 tracker snapshot:</strong> 9 complete or handed off · 11 on track · 1 needs update · 6 on hold. Subsequent updates consolidated Risk Mitigation and Communicable Disease Response, resumed active work and added Postvention and HMHI.</p>
   </div>
 </section>
 <section class="alignment-section" aria-labelledby="sight-heading">
@@ -362,7 +364,7 @@
       <div class="sight-box"><h3>University — Strategy 2030</h3><p>80% graduation · 90% job placement · 40,000 students · College Town Magic · value: Promote Wellbeing</p></div><div class="sight-arrow" aria-hidden="true">→</div>
       <div class="sight-box"><h3>Student Affairs — Adapting to Student Needs</h3><p>Creating Proactive &amp; Personalized Pathways · Revitalizing Engagement &amp; Student Belonging · Optimizing Health &amp; Wellness Access</p></div><div class="sight-arrow" aria-hidden="true">→</div>
       <div class="sight-box"><h3>SH&amp;W division — Four KPIs</h3><p>Wellbeing Self-Perception Index · Campus Climate for Wellbeing Index · Culture of Care Score · Support Services Utilization Rates</p></div><div class="sight-arrow" aria-hidden="true">→</div>
-      <div class="sight-box"><h3>Our portfolio</h3><p><strong id="sight-count">27 initiatives</strong></p></div>
+      <div class="sight-box"><h3>Our portfolio</h3><p><strong id="sight-count">30 initiatives</strong></p></div>
     </div>
     <p>Strategy 2030: <a href="https://strategy.utah.edu/">strategy.utah.edu</a></p>
   </div>
@@ -375,7 +377,7 @@
       <table class="alignment-table" id="alignment-map"><caption style="position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;">Strategic initiatives by student need and primary KPI</caption></table>
     </div>
     <div class="map-legend" id="map-legend" aria-label="Status legend"></div>
-    <p>* KPI proposed; not yet set in the 2024–27 plan. Postvention and HMHI primary alignment is proposed for review. Current implementation statuses are retained on the cards.</p>
+    <p>* KPI proposed; not yet set in the 2024–27 plan. Postvention and HMHI primary alignment is proposed for review. The three added initiatives show alignment pending until their classifications are confirmed.</p>
   </div>
 </section>
 
@@ -419,7 +421,7 @@
 <!-- Filter controls -->
 <div class="controls">
   <div class="controls-inner">
-    <div class="count-pill" id="initiative-count" aria-live="polite">27 Initiatives</div>
+    <div class="count-pill" id="initiative-count" aria-live="polite">30 Initiatives</div>
     <div class="filter-group" id="status-filters" role="group" aria-label="Filter by status"></div>
     <div class="filter-group" id="need-filters" role="group" aria-label="Filter by student need"></div>
     <div class="filter-group" id="kpi-filters" role="group" aria-label="Filter by primary KPI"></div>
@@ -713,7 +715,7 @@ const initiatives = [
     studentNeed: "access",
     strategy2030: "80% graduation",
     primaryProposed: false,
-    statusGroup: "ontrack"
+    statusGroup: "needsupdate"
   },
   {
     n: "16",
@@ -736,7 +738,7 @@ const initiatives = [
   },
   {
     n: "17",
-    name: "Success360 — Financial Wellness (Fidelity)",
+    name: "Success360 – Financial Wellness",
     overview: "Incentivized financial wellness program embedded in First-Year Experience, Fidelity-backed.",
     goal: "Build long-term financial literacy and behaviors.",
     components: "Financial wellness education and program development in collaboration with campus partners.",
@@ -791,7 +793,7 @@ const initiatives = [
   },
   {
     n: "20",
-    name: "Durability Skills Curriculum (Student Employment)",
+    name: "Durability Skills Curriculum",
     overview: "Core curriculum for SH&W student workers (CCW-led, Campus Recreation excepted) building durability skills with potential micro-credential pathway.",
     goal: "Build student worker durability skills with formal recognition through Undergraduate Studies micro-credential or Faculty Senate certificate.",
     components: "Documentation of current curriculum, core tenets, and module-level content mapping. Sabeth leading; Cha supporting.",
@@ -863,7 +865,7 @@ const initiatives = [
   },
   {
     n: "24",
-    name: "Policy Mapping & Consent Alignment",
+    name: "Policy Mapping & OGC Consent Approvals",
     overview: "Review of policies and consent processes to support appropriate collaboration across wellness services.",
     goal: "Establish the policy and consent infrastructure needed to operationalize the collaborative continual-care model across SH&W departments.",
     components: "Policy alignment and review through established University processes.",
@@ -916,6 +918,54 @@ const initiatives = [
     statusGroup: "ontrack"
   },
   {
+    "n": "27",
+    "name": "Standard Operating Procedures",
+    "overview": "Develop division-wide standard operating procedures.",
+    "goal": "Develop division-wide standard operating procedures.",
+    "components": "See the division’s initiative tracker for project details.",
+    "timeline": "To be confirmed.",
+    "needs": "To be confirmed.",
+    "kpi": "Alignment pending.",
+    "shortName": "Standard Operating Procedures",
+    "primaryKpi": "pending",
+    "studentNeed": "pending",
+    "strategy2030": "Pending",
+    "primaryProposed": false,
+    "statusGroup": "ontrack"
+  },
+  {
+    "n": "28",
+    "name": "Wellness Participation Tracking & Rewards",
+    "overview": "Explore ways to track participation in wellness activities and recognize engagement.",
+    "goal": "Explore ways to track participation in wellness activities and recognize engagement.",
+    "components": "See the division’s initiative tracker for project details.",
+    "timeline": "To be confirmed.",
+    "needs": "To be confirmed.",
+    "kpi": "Alignment pending.",
+    "shortName": "Wellness Participation Tracking & Rewards",
+    "primaryKpi": "pending",
+    "studentNeed": "pending",
+    "strategy2030": "Pending",
+    "primaryProposed": false,
+    "statusGroup": "unrated"
+  },
+  {
+    "n": "29",
+    "name": "Staffing Vacancies & Capacity Concerns",
+    "overview": "Assess staffing capacity and its impact on service delivery.",
+    "goal": "Assess staffing capacity and its impact on service delivery.",
+    "components": "See the division’s initiative tracker for project details.",
+    "timeline": "To be confirmed.",
+    "needs": "To be confirmed.",
+    "kpi": "Alignment pending.",
+    "shortName": "Staffing Vacancies & Capacity Concerns",
+    "primaryKpi": "pending",
+    "studentNeed": "pending",
+    "strategy2030": "Pending",
+    "primaryProposed": false,
+    "statusGroup": "atrisk"
+  },
+  {
     n: "31",
     name: "Huntsman Mental Health Institute Collaboration",
     overview: "Ongoing collaboration between Student Health & Wellness and Huntsman Mental Health Institute.",
@@ -941,13 +991,13 @@ const initiatives = [
 
 const grid = document.getElementById('cards-grid');
 const countPill = document.getElementById('initiative-count');
-const statusLabels = {completed:'Complete',ontrack:'On Track',hold:'On Hold',needsupdate:'Needs Update'};
-const needLabels = {pathways:'Creating Proactive & Personalized Pathways',belonging:'Revitalizing Engagement & Student Belonging',access:'Optimizing Health & Wellness Access'};
-const kpiLabels = {wellbeing:'Wellbeing Self-Perception',climate:'Campus Climate',care:'Culture of Care',utilization:'Utilization',allfour:'All four KPIs'};
+const statusLabels = {completed:'Complete',ontrack:'On Track',hold:'On Hold',needsupdate:'Needs Update',atrisk:'At Risk',unrated:'Unrated'};
+const needLabels = {pathways:'Creating Proactive & Personalized Pathways',belonging:'Revitalizing Engagement & Student Belonging',access:'Optimizing Health & Wellness Access',pending:'Alignment pending'};
+const kpiLabels = {wellbeing:'Wellbeing Self-Perception',climate:'Campus Climate',care:'Culture of Care',utilization:'Utilization',allfour:'All four KPIs',pending:'Alignment pending'};
 const options = {
-  status:[['all','All'],['completed','Complete'],['ontrack','On Track'],['hold','On Hold'],['needsupdate','Needs Update'],['moved','Moved out of SH&W']],
-  need:[['all','All'],['pathways','Pathways'],['belonging','Engagement & Belonging'],['access','Health & Wellness Access']],
-  kpi:[['all','All'],['wellbeing','Wellbeing'],['climate','Climate'],['care','Culture of Care'],['utilization','Utilization'],['allfour','All four']]
+  status:[['all','All'],['completed','Complete'],['ontrack','On Track'],['hold','On Hold'],['needsupdate','Needs Update'],['atrisk','At Risk'],['unrated','Unrated'],['moved','Moved out of SH&W']],
+  need:[['all','All'],['pathways','Pathways'],['belonging','Engagement & Belonging'],['access','Health & Wellness Access'],['pending','Alignment pending']],
+  kpi:[['all','All'],['wellbeing','Wellbeing'],['climate','Climate'],['care','Culture of Care'],['utilization','Utilization'],['allfour','All four'],['pending','Alignment pending']]
 };
 const filterNames = {status:'Status',need:'Student Need',kpi:'KPI'};
 const filters = {status:'all',need:'all',kpi:'all'};
@@ -967,11 +1017,11 @@ function statusText(init) {
 function renderSummary() {
   const total=initiatives.length;
   const counts=Object.fromEntries(Object.keys(statusLabels).map(s=>[s,initiatives.filter(i=>i.statusGroup===s).length]));
-  const tileData=[[counts.completed,'Complete or handed off','was 2 on Oct 21'],[counts.ontrack,'On track / in progress','was 0 rated'],[0,'At risk or off track','No such live status'],[counts.hold,'On hold by decision','was 2 paused']];
+  const tileData=[[counts.completed,'Complete or handed off','was 2 on Oct 21'],[counts.ontrack,'On track / in progress','was 0 rated'],[counts.atrisk,'At risk','Asana status'],[counts.hold,'On hold by decision','was 2 paused']];
   document.getElementById('alignment-stats').innerHTML=tileData.map(([n,label,sub])=>'<div class="alignment-stat"><strong>'+n+'</strong><span>'+escapeHTML(label)+'</span><small>'+escapeHTML(sub)+'</small></div>').join('');
   document.getElementById('alignment-needs').textContent=counts.needsupdate===0?'No initiatives currently carry the Needs Update label.':counts.needsupdate+' initiative(s) need an update.';
   const bars=[['Oct 21 baseline',[[2,'Complete','status-completed'],[17,'Active or in progress, not yet rated','baseline-unrated'],[6,'Planning','baseline-planning'],[2,'Paused','status-hold']]],['Dec 7 current portfolio',Object.entries(statusLabels).map(([s,label])=>[counts[s],label,'status-'+s])]];
-  document.getElementById('alignment-bars').innerHTML=bars.map(([label,parts])=>'<div class="history-row"><h3>'+label+'</h3><div class="history-bar" aria-hidden="true">'+parts.filter(p=>p[0]>0).map(([n,name,cls])=>'<span class="'+cls+'" style="flex-basis:'+(100*n/total)+'%"></span>').join('')+'</div><div class="history-labels">'+parts.map(([n,name,cls])=>'<span class="'+cls+'">'+n+' '+escapeHTML(name)+'</span>').join('')+'</div></div>').join('');
+  document.getElementById('alignment-bars').innerHTML=bars.map(([label,parts])=>'<div class="history-row"><h3>'+label+'</h3><div class="history-bar" aria-hidden="true">'+parts.filter(p=>p[0]>0).map(([n,name,cls])=>'<span class="'+cls+'" style="flex-basis:'+(100*n/parts.reduce((sum,[value])=>sum+value,0))+'%"></span>').join('')+'</div><div class="history-labels">'+parts.map(([n,name,cls])=>'<span class="'+cls+'">'+n+' '+escapeHTML(name)+'</span>').join('')+'</div></div>').join('');
   document.getElementById('sight-count').textContent=total+' initiatives';
 }
 function renderMap() {
