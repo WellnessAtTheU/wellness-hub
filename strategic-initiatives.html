@@ -260,6 +260,8 @@
   .baseline-planning { background:#F7F7F5; color:#1B1B1D; border:1px solid #aaa; }
   .status-completed,.status-moved { background:var(--status-complete); color:white; }
   .status-ontrack,.status-progress { background:var(--status-ontrack); color:white; }
+  .status-closed,.filter-btn[data-filter-group="status"][data-filter="closed"].active { background:#5C5751; color:white; }
+  .card-transferred .card-front::after,.card-transferred .card-back::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top right,transparent 49.6%,rgba(127,29,29,.45) 49.6%,rgba(127,29,29,.45) 50.4%,transparent 50.4%); border-radius:inherit; }
   .status-hold { background:var(--status-hold); color:#3F4A50; }
   .status-needsupdate { background:var(--status-needs); color:var(--sa-ink); }
   .status-atrisk,.filter-btn[data-filter-group="status"][data-filter="atrisk"].active { background:var(--sa-red); color:white; }
@@ -350,7 +352,7 @@
 <section class="alignment-section" aria-labelledby="where-heading">
   <div class="alignment-panel">
     <h2 id="where-heading">Where We Are: Oct 21 baseline → Dec 7, 2026</h2>
-    <p>Current roster and status ratings from the SH&amp;W Strategic Initiatives Hub in Asana. Transfers count as completed handoffs. SI-23 Communicable Disease Response Infrastructure is retained as a historical record in Asana and appears on this site within SI-22 Risk Mitigation &amp; Communicable Disease Response.</p>
+    <p>Current roster and status ratings from the SH&amp;W Strategic Initiatives Hub in Asana. Initiatives transferred out of SH&amp;W are marked Closed. SI-23 Communicable Disease Response Infrastructure is retained as a historical record in Asana and appears on this site within SI-22 Risk Mitigation &amp; Communicable Disease Response.</p>
     <div class="stat-tiles" id="alignment-stats"></div>
     <p id="alignment-needs"></p>
     <div id="alignment-bars"></div>
@@ -425,7 +427,7 @@
     <div class="filter-group" id="status-filters" role="group" aria-label="Filter by status"></div>
     <div class="filter-group" id="need-filters" role="group" aria-label="Filter by student need"></div>
     <div class="filter-group" id="kpi-filters" role="group" aria-label="Filter by primary KPI"></div>
-    <div class="controls-hint">Click any card to flip · Click the × to flip back · Filter counts reflect the other selected filters.</div>
+    <div class="controls-hint">Click any card to flip · Click the × to flip back · Select All in any group to clear every filter. Other counts reflect the active filters.</div>
   </div>
 </div>
 
@@ -715,7 +717,7 @@ const initiatives = [
     studentNeed: "access",
     strategy2030: "80% graduation",
     primaryProposed: false,
-    statusGroup: "needsupdate"
+    statusGroup: "progress"
   },
   {
     n: "16",
@@ -798,7 +800,7 @@ const initiatives = [
     goal: "Build student worker durability skills with formal recognition through Undergraduate Studies micro-credential or Faculty Senate certificate.",
     components: "Documentation of current curriculum, core tenets, and module-level content mapping. Sabeth leading; Cha supporting.",
     status: "moved",
-    statusLabel: "Moved out of SH&W",
+    statusLabel: "Closed",
     timeline: "Informal badge first; formal certificate as long-term goal",
     needs: "Faculty Group/Task Force charge letter from Lori; Brittany as backup.",
     kpi: "Culture of Care · Utilization",
@@ -807,7 +809,7 @@ const initiatives = [
     studentNeed: "pathways",
     strategy2030: "90% job placement",
     primaryProposed: true,
-    statusGroup: "completed"
+    statusGroup: "closed"
   },
   {
     n: "21",
@@ -816,7 +818,7 @@ const initiatives = [
     goal: "Ensure continuity and reduce system fragmentation for students with complex needs.",
     components: "Health navigation; targeted populations; cross-unit care coordination.",
     status: "moved",
-    statusLabel: "Moved out of SH&W",
+    statusLabel: "Closed",
     timeline: "Pre-committee discussion phase",
     needs: "Address Jason's questions/concerns before committee convenes; staffing model; referral protocols.",
     kpi: "Utilization · Culture of Care",
@@ -825,7 +827,7 @@ const initiatives = [
     studentNeed: "pathways",
     strategy2030: "80% graduation",
     primaryProposed: true,
-    statusGroup: "completed"
+    statusGroup: "closed"
   },
   {
     n: "22",
@@ -938,7 +940,7 @@ const initiatives = [
     "name": "Wellness Participation Tracking & Rewards",
     "overview": "Explore ways to track participation in wellness activities and recognize engagement.",
     "goal": "Explore ways to track participation in wellness activities and recognize engagement.",
-    "components": "See the division’s initiative tracker for project details.",
+    "components": "Participation tracking and rewards work is underway through Campus Connect and Medicat.",
     "timeline": "To be confirmed.",
     "needs": "To be confirmed.",
     "kpi": "Alignment pending.",
@@ -947,7 +949,7 @@ const initiatives = [
     "studentNeed": "pending",
     "strategy2030": "Pending",
     "primaryProposed": false,
-    "statusGroup": "unrated"
+    "statusGroup": "progress"
   },
   {
     "n": "29",
@@ -955,7 +957,7 @@ const initiatives = [
     "overview": "Assess staffing capacity and its impact on service delivery.",
     "goal": "Assess staffing capacity and its impact on service delivery.",
     "components": "See the division’s initiative tracker for project details.",
-    "timeline": "To be confirmed.",
+    "timeline": "Ongoing.",
     "needs": "To be confirmed.",
     "kpi": "Alignment pending.",
     "shortName": "Staffing Vacancies & Capacity Concerns",
@@ -963,7 +965,7 @@ const initiatives = [
     "studentNeed": "pending",
     "strategy2030": "Pending",
     "primaryProposed": false,
-    "statusGroup": "atrisk"
+    "statusGroup": "progress"
   },
   {
     n: "31",
@@ -991,11 +993,11 @@ const initiatives = [
 
 const grid = document.getElementById('cards-grid');
 const countPill = document.getElementById('initiative-count');
-const statusLabels = {completed:'Complete',ontrack:'On Track',hold:'On Hold',needsupdate:'Needs Update',atrisk:'At Risk',unrated:'Unrated'};
+const statusLabels = {completed:'Complete',closed:'Closed',ontrack:'On Track',progress:'In Progress',hold:'On Hold',needsupdate:'Needs Update',atrisk:'At Risk',unrated:'Unrated'};
 const needLabels = {pathways:'Creating Proactive & Personalized Pathways',belonging:'Revitalizing Engagement & Student Belonging',access:'Optimizing Health & Wellness Access',pending:'Alignment pending'};
 const kpiLabels = {wellbeing:'Wellbeing Self-Perception',climate:'Campus Climate',care:'Culture of Care',utilization:'Utilization',allfour:'All four KPIs',pending:'Alignment pending'};
 const options = {
-  status:[['all','All'],['completed','Complete'],['ontrack','On Track'],['hold','On Hold'],['needsupdate','Needs Update'],['atrisk','At Risk'],['unrated','Unrated'],['moved','Moved out of SH&W']],
+  status:[['all','All'],['completed','Complete'],['closed','Closed'],['ontrack','On Track'],['progress','In Progress'],['hold','On Hold'],['needsupdate','Needs Update'],['atrisk','At Risk'],['unrated','Unrated'],['moved','Moved out of SH&W']],
   need:[['all','All'],['pathways','Pathways'],['belonging','Engagement & Belonging'],['access','Health & Wellness Access'],['pending','Alignment pending']],
   kpi:[['all','All'],['wellbeing','Wellbeing'],['climate','Climate'],['care','Culture of Care'],['utilization','Utilization'],['allfour','All four'],['pending','Alignment pending']]
 };
@@ -1012,12 +1014,12 @@ function filtered(overrides={}) {
   return initiatives.filter(init=>Object.keys(selected).every(group=>matches(init,group,selected[group])));
 }
 function statusText(init) {
-  return statusLabels[init.statusGroup]+(init.status==='progress'?' · In Progress':init.status==='moved'?' · Moved out of SH&W':'');
+  return statusLabels[init.statusGroup]+(init.status==='progress'&&init.statusGroup!=='progress'?' · In Progress':init.status==='moved'?' · Moved out of SH&W':'');
 }
 function renderSummary() {
   const total=initiatives.length;
   const counts=Object.fromEntries(Object.keys(statusLabels).map(s=>[s,initiatives.filter(i=>i.statusGroup===s).length]));
-  const tileData=[[counts.completed,'Complete or handed off','was 2 on Oct 21'],[counts.ontrack,'On track / in progress','was 0 rated'],[counts.atrisk,'At risk','Asana status'],[counts.hold,'On hold by decision','was 2 paused']];
+  const tileData=[[counts.completed,'Complete','was 2 on Oct 21'],[counts.ontrack+counts.progress,'On track / in progress','was 0 rated'],[counts.closed,'Closed','Transferred out of SH&W'],[counts.hold,'On hold by decision','was 2 paused']];
   document.getElementById('alignment-stats').innerHTML=tileData.map(([n,label,sub])=>'<div class="alignment-stat"><strong>'+n+'</strong><span>'+escapeHTML(label)+'</span><small>'+escapeHTML(sub)+'</small></div>').join('');
   document.getElementById('alignment-needs').textContent=counts.needsupdate===0?'No initiatives currently carry the Needs Update label.':counts.needsupdate+' initiative(s) need an update.';
   const bars=[['Oct 21 baseline',[[2,'Complete','status-completed'],[17,'Active or in progress, not yet rated','baseline-unrated'],[6,'Planning','baseline-planning'],[2,'Paused','status-hold']]],['Dec 7 current portfolio',Object.entries(statusLabels).map(([s,label])=>[counts[s],label,'status-'+s])]];
@@ -1038,9 +1040,11 @@ function renderMap() {
 function renderFilters() {
   Object.entries(options).forEach(([group,items])=>{
     const target=document.getElementById(group+'-filters');
-    target.innerHTML='<span class="filter-label">'+filterNames[group]+':</span>'+items.map(([v,label])=>'<button type="button" class="filter-btn'+(filters[group]===v?' active':'')+'" data-filter-group="'+group+'" data-filter="'+v+'" aria-pressed="'+(filters[group]===v)+'">'+escapeHTML(label)+' ('+filtered({[group]:v}).length+')</button>').join('');
+    target.innerHTML='<span class="filter-label">'+filterNames[group]+':</span>'+items.map(([v,label])=>'<button type="button" class="filter-btn'+(filters[group]===v?' active':'')+'" data-filter-group="'+group+'" data-filter="'+v+'" aria-pressed="'+(filters[group]===v)+'">'+escapeHTML(label)+' ('+(v==='all'?initiatives.length:filtered({[group]:v}).length)+')</button>').join('');
     target.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-      filters[group]=b.dataset.filter;render();
+      if(b.dataset.filter==='all') Object.keys(filters).forEach(key=>filters[key]='all');
+      else filters[group]=b.dataset.filter;
+      render();
       const replacement=target.querySelector('[data-filter="'+filters[group]+'"]');if(replacement)replacement.focus({preventScroll:true});
     }));
   });
@@ -1050,7 +1054,7 @@ function renderCards() {
   const visible=filtered();
   visible.forEach(init=>{
     const card=document.createElement('div');
-    card.className='card'; card.id='initiative-'+init.n;card.dataset.status=init.statusGroup;card.tabIndex=0;
+    card.className=init.status==='moved'?'card card-transferred':'card'; card.id='initiative-'+init.n;card.dataset.status=init.statusGroup;card.tabIndex=0;
     card.setAttribute('role','button');card.setAttribute('aria-label',init.name+' — '+statusText(init)+'. Flip for details.');card.setAttribute('aria-expanded','false');
     card.innerHTML=`
       <div class="card-inner">
@@ -1061,7 +1065,7 @@ function renderCards() {
           <div class="card-meta">
             <span class="status-badge status-${init.statusGroup}">${escapeHTML(statusLabels[init.statusGroup])}</span>
             <span class="flip-hint">Click to flip ↻</span>
-            ${init.status==='progress'?'<span class="card-status-detail">Implementation: In Progress</span>':init.status==='moved'?'<span class="card-status-detail">Moved out of SH&amp;W</span>':''}
+            ${init.status==='progress'&&init.statusGroup!=='progress'?'<span class="card-status-detail">Implementation: In Progress</span>':init.status==='moved'?'<span class="card-status-detail">Moved out of SH&amp;W</span>':''}
           </div>
         </div>
         <div class="card-back" aria-hidden="true" inert>
