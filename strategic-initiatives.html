@@ -153,15 +153,6 @@
     font-size: 10px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 1px; padding: 4px 10px; border-radius: 10px;
   }
-  .status-active   { background: #D1FAE5; color: #065F46; }
-  .status-progress { background: #FEF3C7; color: #92400E; }
-  .status-launching{ background: #FCE7F3; color: #9D174D; }
-  .status-planning { background: #DBEAFE; color: #1E3A8A; }
-  .status-completed{ background: #E5E7EB; color: #1F2937; }
-  .status-ontrack  { background: #D1FAE5; color: #065F46; }
-  .status-hold     { background: #FEE2E2; color: #991B1B; }
-  .status-ongoing  { background: #E0E7FF; color: #3730A3; }
-  .status-moved    { background: #F3F4F6; color: #6B7280; }
   .flip-hint {
     margin-left: auto; font-size: 11px; color: var(--warm-gray);
     font-style: italic; opacity: 0.7;
@@ -247,6 +238,78 @@
     .hub-nav-icon { font-size: 18px; }
   }
 
+  
+  /* Strategic alignment additions; original site and card design retained. */
+  :root { --sa-red:#BE0000; --sa-ink:#1B1B1D; --sa-paper:#F7F7F5; --status-complete:#1C6E8C; --status-ontrack:#2E7D32; --status-hold:#DADFDF; --status-needs:#FFB81D; }
+  .alignment-section { max-width:1280px; margin:24px auto; padding:0 24px; }
+  .alignment-panel { min-width:0; background:var(--white); border:1px solid var(--soft); border-radius:12px; padding:24px; box-shadow:0 4px 12px rgba(31,27,23,.06); }
+  .alignment-panel h2 { font-family:Georgia,serif; font-size:clamp(22px,3vw,30px); color:var(--crimson-dk); margin-bottom:10px; line-height:1.25; }
+  .alignment-panel p { font-size:13px; color:var(--warm-gray); margin:8px 0; }
+  .stat-tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0; }
+  .alignment-stat { background:var(--sa-paper); border:1px solid var(--soft); border-radius:9px; padding:14px; min-width:0; }
+  .alignment-stat strong { display:block; font-family:Georgia,serif; font-size:32px; line-height:1.1; color:var(--sa-ink); }
+  .alignment-stat span { display:block; font-size:13px; font-weight:700; margin-top:5px; }
+  .alignment-stat small { color:var(--warm-gray); font-size:11px; }
+  .history-row { margin:14px 0; }
+  .history-row h3 { font-size:13px; margin-bottom:6px; }
+  .history-bar { display:flex; width:100%; min-width:0; height:24px; overflow:hidden; border-radius:5px; border:1px solid #c9c5c0; }
+  .history-bar span { display:block; flex:0 0 auto; }
+  .history-labels { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+  .history-labels span,.map-legend span { font-size:11px; font-weight:700; padding:4px 8px; border-radius:5px; }
+  .baseline-unrated { background:#5C5751; color:white; }
+  .baseline-planning { background:#F7F7F5; color:#1B1B1D; border:1px solid #aaa; }
+  .status-completed,.status-moved { background:var(--status-complete); color:white; }
+  .status-ontrack,.status-progress { background:var(--status-ontrack); color:white; }
+  .status-hold { background:var(--status-hold); color:#3F4A50; }
+  .status-needsupdate { background:var(--status-needs); color:var(--sa-ink); }
+  .sight-flow { display:grid; grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr); gap:6px; align-items:stretch; margin-top:16px; }
+  .sight-box { padding:13px; background:var(--sa-paper); border:1px solid var(--soft); border-top:4px solid var(--sa-red); border-radius:8px; min-width:0; overflow-wrap:anywhere; }
+  .sight-box h3 { font-size:14px; color:var(--sa-ink); margin-bottom:6px; }
+  .sight-box p { margin:0; font-size:12px; }
+  .sight-arrow { align-self:center; text-align:center; color:var(--sa-red); font-size:22px; font-weight:700; }
+  .alignment-table-wrap { overflow-x:auto; max-width:100%; border:1px solid var(--soft); border-radius:8px; margin-top:14px; }
+  .alignment-table { border-collapse:collapse; width:100%; min-width:920px; table-layout:fixed; font-size:12px; }
+  .alignment-table th,.alignment-table td { padding:10px; border:1px solid var(--soft); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  .alignment-table thead th { background:var(--crimson-dk); color:white; font-size:12px; }
+  .alignment-table tbody th { background:var(--sa-paper); width:18%; }
+  .alignment-table td { background:white; }
+  .alignment-chip { display:block; border:0; text-align:left; width:100%; margin:0 0 6px; padding:6px 7px; border-radius:6px; font-family:inherit; font-size:11px; font-weight:700; line-height:1.4; cursor:pointer; overflow-wrap:anywhere; }
+  .alignment-chip small { display:block; font-size:10px; font-weight:500; }
+  .alignment-chip:hover { text-decoration:underline; }
+  .map-legend { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
+  .controls { margin:24px auto 0; }
+  .controls-inner { align-items:flex-start; gap:12px; }
+  .filter-group { width:100%; }
+  .filter-btn { max-width:100%; white-space:normal; }
+  .filter-btn[data-filter-group="status"][data-filter="completed"].active,.filter-btn[data-filter-group="status"][data-filter="moved"].active { background:var(--status-complete); border-color:var(--status-complete); color:white; }
+  .filter-btn[data-filter-group="status"][data-filter="ontrack"].active { background:var(--status-ontrack); border-color:var(--status-ontrack); color:white; }
+  .filter-btn[data-filter-group="status"][data-filter="hold"].active { background:var(--status-hold); border-color:#8A959B; color:#3F4A50; }
+  .filter-btn[data-filter-group="status"][data-filter="needsupdate"].active { background:var(--status-needs); border-color:#BB8500; color:var(--sa-ink); }
+  .filter-btn:focus-visible,.alignment-chip:focus-visible,.alignment-table-wrap:focus-visible,.card:focus-visible { outline:3px solid var(--sa-red); outline-offset:3px; }
+  .card { scroll-margin-top:18px; }
+  .card-front { overflow-y:auto; }
+  .card-back h3 { padding-right:25px; }
+  .alignment-tag { display:block; background:rgba(255,255,255,.12); color:white; border:1px solid rgba(255,255,255,.3); padding:7px 8px; border-radius:6px; margin-top:6px; font-size:11px; line-height:1.4; overflow-wrap:anywhere; }
+  .card-status-detail { font-size:11px; color:var(--warm-gray); width:100%; line-height:1.35; }
+  .no-results { grid-column:1/-1; text-align:center; padding:24px; background:white; border-radius:8px; }
+  @media(max-width:640px) {
+    .alignment-section { padding:0 16px; margin:16px auto; }
+    .alignment-panel { padding:16px; }
+    .stat-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .sight-flow { grid-template-columns:minmax(0,1fr); }
+    .sight-arrow { transform:rotate(90deg); }
+    .controls { padding:0 16px; }
+    .controls-inner { padding:14px; }
+    .grid { padding:0 16px; grid-template-columns:minmax(0,1fr); }
+    .card { height:340px; min-width:0; }
+    .topbar-inner,.topbar nav { min-width:0; max-width:100%; }
+    .topbar nav { margin-left:0; gap:4px; }
+    .reference-materials { padding:16px!important; gap:12px!important; }
+    .reference-materials > div { min-width:0!important; flex-basis:100%!important; }
+    .reference-materials a { max-width:100%; white-space:normal; }
+  }
+  @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card-inner { transition:none; } }
+
   </style>
 </head>
 <body>
@@ -281,6 +344,41 @@
     Click any card to flip it and see overview, current status, key needs, and KPI alignment.
   </p>
 </header>
+<!-- Strategic alignment: current published portfolio takes precedence over the Dec 4 example. -->
+<section class="alignment-section" aria-labelledby="where-heading">
+  <div class="alignment-panel">
+    <h2 id="where-heading">Where We Are: Oct 21 baseline → Dec 7, 2026</h2>
+    <p>Current published portfolio, following leadership corrections through December 7. Transferred initiatives count as completed handoffs. Live In Progress initiatives are grouped with On Track for the four-status alignment view; this is a display grouping, not a new health assessment.</p>
+    <div class="stat-tiles" id="alignment-stats"></div>
+    <p id="alignment-needs"></p>
+    <div id="alignment-bars"></div>
+    <p><strong>December 4 tracker snapshot:</strong> 9 complete or handed off · 11 on track · 1 needs update · 6 on hold. Subsequent updates consolidated Risk Mitigation and Communicable Disease Response, resumed active work and added Postvention and HMHI. The current live portfolio is authoritative.</p>
+  </div>
+</section>
+<section class="alignment-section" aria-labelledby="sight-heading">
+  <div class="alignment-panel">
+    <h2 id="sight-heading">Line of Sight</h2>
+    <div class="sight-flow">
+      <div class="sight-box"><h3>University — Strategy 2030</h3><p>80% graduation · 90% job placement · 40,000 students · College Town Magic · value: Promote Wellbeing</p></div><div class="sight-arrow" aria-hidden="true">→</div>
+      <div class="sight-box"><h3>Student Affairs — Adapting to Student Needs</h3><p>Creating Proactive &amp; Personalized Pathways · Revitalizing Engagement &amp; Student Belonging · Optimizing Health &amp; Wellness Access</p></div><div class="sight-arrow" aria-hidden="true">→</div>
+      <div class="sight-box"><h3>SH&amp;W division — Four KPIs</h3><p>Wellbeing Self-Perception Index · Campus Climate for Wellbeing Index · Culture of Care Score · Support Services Utilization Rates</p></div><div class="sight-arrow" aria-hidden="true">→</div>
+      <div class="sight-box"><h3>Our portfolio</h3><p><strong id="sight-count">27 initiatives</strong></p></div>
+    </div>
+    <p>Strategy 2030: <a href="https://strategy.utah.edu/">strategy.utah.edu</a></p>
+  </div>
+</section>
+<section class="alignment-section" aria-labelledby="map-heading">
+  <div class="alignment-panel">
+    <h2 id="map-heading">Alignment Map</h2>
+    <p>One primary KPI and one student need per initiative for this map; existing card KPI text remains the broader alignment record. Select an initiative to show its card.</p>
+    <div class="alignment-table-wrap" tabindex="0" role="region" aria-label="Alignment map; scroll horizontally on small screens">
+      <table class="alignment-table" id="alignment-map"><caption style="position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;">Strategic initiatives by student need and primary KPI</caption></table>
+    </div>
+    <div class="map-legend" id="map-legend" aria-label="Status legend"></div>
+    <p>* KPI proposed; not yet set in the 2024–27 plan. Postvention and HMHI primary alignment is proposed for review. Current implementation statuses are retained on the cards.</p>
+  </div>
+</section>
+
 
 <!-- ==================== FEEDBACK CALLOUT + GALLERY WALK POSTERS ==================== -->
 <section style="max-width: 1200px; margin: 0 auto 32px; padding: 0 24px;">
@@ -301,7 +399,7 @@
   </div>
 
   <!-- Gallery Walk Posters PDF -->
-  <div style="background: #FAF7F2; border: 1px solid #E5DFD5; border-left: 6px solid #C8A24B; border-radius: 12px; padding: 24px 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+  <div class="reference-materials" style="background: #FAF7F2; border: 1px solid #E5DFD5; border-left: 6px solid #C8A24B; border-radius: 12px; padding: 24px 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
     <div style="font-size: 44px; line-height: 1; flex-shrink: 0;">🖼️</div>
     <div style="flex: 1; min-width: 240px;">
       <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C8A24B; margin-bottom: 6px;">Reference Materials</div>
@@ -321,21 +419,11 @@
 <!-- Filter controls -->
 <div class="controls">
   <div class="controls-inner">
-    <div class="count-pill" id="initiative-count">27 Initiatives</div>
-    <div class="filter-group">
-      <span class="filter-label">Status:</span>
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="completed">Complete</button>
-      <button class="filter-btn" data-filter="ontrack">On Track</button>
-      <button class="filter-btn" data-filter="ongoing">Ongoing</button>
-      <button class="filter-btn" data-filter="hold">On Hold</button>
-      <button class="filter-btn" data-filter="active">Active</button>
-      <button class="filter-btn" data-filter="progress">In Progress</button>
-      <button class="filter-btn" data-filter="planning">Planning</button>
-      <button class="filter-btn" data-filter="launching">Launching</button>
-      <button class="filter-btn" data-filter="moved">Moved out of SH&amp;W</button>
-    </div>
-    <div class="controls-hint">Click any card to flip · Click the × to flip back</div>
+    <div class="count-pill" id="initiative-count" aria-live="polite">27 Initiatives</div>
+    <div class="filter-group" id="status-filters" role="group" aria-label="Filter by status"></div>
+    <div class="filter-group" id="need-filters" role="group" aria-label="Filter by student need"></div>
+    <div class="filter-group" id="kpi-filters" role="group" aria-label="Filter by primary KPI"></div>
+    <div class="controls-hint">Click any card to flip · Click the × to flip back · Filter counts reflect the other selected filters.</div>
   </div>
 </div>
 
@@ -345,15 +433,14 @@
 <!-- Footer -->
 <footer class="page-footer">
   <strong>Student Health &amp; Wellness</strong> · University of Utah · Division of Student Affairs<br>
-  Content reviewed December 6, 2026 · Questions? <a href="mailto:WellnessAtTheU@utah.edu">WellnessAtTheU@utah.edu</a>
+  Status reflects the live SH&amp;W portfolio, updated through December 7, 2026 (December 4 tracker snapshot retained for comparison). Content reviewed December 7, 2026. · Questions? <a href="mailto:WellnessAtTheU@utah.edu">WellnessAtTheU@utah.edu</a>
 </footer>
 
 <script>
 /* =====================================================================
    ALL STRATEGIC INITIATIVES — SOURCE OF TRUTH
    Edit this array when initiatives change. Page rebuilds automatically.
-   Status keys: completed, ontrack, ongoing, hold, active, progress,
-                planning, launching, moved
+   Live status keys retained; statusGroup supplies the four-category reporting view.
    ===================================================================== */
 const initiatives = [
   {
@@ -367,7 +454,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Relaunch work in progress; updated launch timing to be confirmed.",
     needs: "Instructional design and cross-unit coordination.",
-    kpi: "Well-Being Self-Perception · Campus Climate"
+    kpi: "Well-Being Self-Perception · Campus Climate",
+    shortName: "EmpowerEd",
+    primaryKpi: "wellbeing",
+    studentNeed: "pathways",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "02",
@@ -379,7 +472,13 @@ const initiatives = [
     statusLabel: "Complete",
     timeline: "Active and growing",
     needs: "Sustainable funding; evaluation tools.",
-    kpi: "Utilization Rates · Culture of Care"
+    kpi: "Utilization Rates · Culture of Care",
+    shortName: "Peer Navigators",
+    primaryKpi: "utilization",
+    studentNeed: "access",
+    strategy2030: "80% graduation",
+    primaryProposed: false,
+    statusGroup: "completed"
   },
   {
     n: "03",
@@ -391,7 +490,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Phased implementation and ongoing optimization.",
     needs: "Continued configuration and staff training.",
-    kpi: "Utilization Rates"
+    kpi: "Utilization Rates",
+    shortName: "Medicat EHR",
+    primaryKpi: "utilization",
+    studentNeed: "access",
+    strategy2030: "40,000 students",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "04",
@@ -403,7 +508,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Phased implementation planned for Spring 2027.",
     needs: "Staff preparation, workflow refinement and communication.",
-    kpi: "Utilization Rates · Culture of Care"
+    kpi: "Utilization Rates · Culture of Care",
+    shortName: "Referral Coordination",
+    primaryKpi: "utilization",
+    studentNeed: "pathways",
+    strategy2030: "80% graduation",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "05",
@@ -415,7 +526,13 @@ const initiatives = [
     statusLabel: "In Progress",
     timeline: "Implementation underway; case manager recruitment is the upcoming milestone.",
     needs: "Case manager hiring, workflow development and continued cross-department collaboration.",
-    kpi: "Utilization Rates · Culture of Care · Campus Climate"
+    kpi: "Utilization Rates · Culture of Care · Campus Climate",
+    shortName: "Multidisciplinary",
+    primaryKpi: "utilization",
+    studentNeed: "access",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "06",
@@ -427,7 +544,13 @@ const initiatives = [
     statusLabel: "Complete",
     timeline: "Integration milestone complete; continued service alignment.",
     needs: "Ongoing cross-campus coordination.",
-    kpi: "Well-Being Self-Perception · Utilization"
+    kpi: "Well-Being Self-Perception · Utilization",
+    shortName: "MSWP Integration",
+    primaryKpi: "wellbeing",
+    studentNeed: "access",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: false,
+    statusGroup: "completed"
   },
   {
     n: "07",
@@ -439,7 +562,13 @@ const initiatives = [
     statusLabel: "On Hold",
     timeline: "On hold; future implementation timing to be confirmed.",
     needs: "Resource planning and determination of next steps.",
-    kpi: "Utilization · Campus Climate"
+    kpi: "Utilization · Campus Climate",
+    shortName: "Health Sciences",
+    primaryKpi: "utilization",
+    studentNeed: "access",
+    strategy2030: "40,000 students",
+    primaryProposed: false,
+    statusGroup: "hold"
   },
   {
     n: "08",
@@ -451,7 +580,13 @@ const initiatives = [
     statusLabel: "Complete",
     timeline: "Initiative marked complete; ongoing content maintenance.",
     needs: "Continued website coordination.",
-    kpi: "Campus Climate"
+    kpi: "Campus Climate",
+    shortName: "SH&W Website",
+    primaryKpi: "climate",
+    studentNeed: "access",
+    strategy2030: "College Town Magic",
+    primaryProposed: false,
+    statusGroup: "completed"
   },
   {
     n: "09",
@@ -463,7 +598,13 @@ const initiatives = [
     statusLabel: "Complete",
     timeline: "Fall 2026 — assets rolling out across campus",
     needs: "Brand governance; departmental adoption.",
-    kpi: "Campus Climate · Culture of Care"
+    kpi: "Campus Climate · Culture of Care",
+    shortName: "Branding Campaign",
+    primaryKpi: "climate",
+    studentNeed: "belonging",
+    strategy2030: "College Town Magic",
+    primaryProposed: false,
+    statusGroup: "completed"
   },
   {
     n: "10",
@@ -475,7 +616,13 @@ const initiatives = [
     statusLabel: "Complete",
     timeline: "Hired; portfolio building underway",
     needs: "Position funding sustainability; portfolio strategy.",
-    kpi: "Utilization Rates"
+    kpi: "Utilization Rates",
+    shortName: "Grant Portfolio",
+    primaryKpi: "utilization",
+    studentNeed: "access",
+    strategy2030: "Be Entrepreneurial (value)",
+    primaryProposed: false,
+    statusGroup: "completed"
   },
   {
     n: "11",
@@ -487,7 +634,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Dashboard development and data coordination continuing; next planning phase in January 2027.",
     needs: "Validated data, reporting definitions and ongoing analytics coordination.",
-    kpi: "All KPIs"
+    kpi: "All KPIs",
+    shortName: "Utilization Dashboard",
+    primaryKpi: "allfour",
+    studentNeed: "access",
+    strategy2030: "80% graduation",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "12",
@@ -500,7 +653,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Continuing prevention, early intervention and postvention planning for Spring 2027.",
     needs: "Continued workgroup coordination.",
-    kpi: "Culture of Care · Campus Climate"
+    kpi: "Culture of Care · Campus Climate",
+    shortName: "Suicide Prevention",
+    primaryKpi: "care",
+    studentNeed: "access",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "13",
@@ -512,7 +671,13 @@ const initiatives = [
     statusLabel: "Complete",
     timeline: "Report completed; dissemination status pending confirmation.",
     needs: "Confirm distribution and ongoing use of findings.",
-    kpi: "All KPIs"
+    kpi: "All KPIs",
+    shortName: "Impact Report",
+    primaryKpi: "allfour",
+    studentNeed: "access",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: false,
+    statusGroup: "completed"
   },
   {
     n: "14",
@@ -524,7 +689,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Standardization work completed; coordinated rollout planned for Spring 2027.",
     needs: "Launch coordination and evaluation.",
-    kpi: "Well-Being · Culture of Care · Campus Climate"
+    kpi: "Well-Being · Culture of Care · Campus Climate",
+    shortName: "Unifying Surveys",
+    primaryKpi: "wellbeing",
+    studentNeed: "access",
+    strategy2030: "80% graduation",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "15",
@@ -536,7 +707,13 @@ const initiatives = [
     statusLabel: "In Progress",
     timeline: "Coordination underway; decision pending on the next steps and implementation approach.",
     needs: "Leadership decision on the future approach and partner coordination.",
-    kpi: "Utilization Rates"
+    kpi: "Utilization Rates",
+    shortName: "Unified Pantries",
+    primaryKpi: "utilization",
+    studentNeed: "access",
+    strategy2030: "80% graduation",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "16",
@@ -549,7 +726,13 @@ const initiatives = [
     statusLabel: "Complete",
     timeline: "Program development milestone complete; ongoing wellness programming.",
     needs: "Continued program support and evaluation.",
-    kpi: "Well-Being · Campus Climate · Culture of Care"
+    kpi: "Well-Being · Campus Climate · Culture of Care",
+    shortName: "Spiritual Wellness",
+    primaryKpi: "care",
+    studentNeed: "belonging",
+    strategy2030: "College Town Magic",
+    primaryProposed: true,
+    statusGroup: "completed"
   },
   {
     n: "17",
@@ -561,7 +744,13 @@ const initiatives = [
     statusLabel: "On Hold",
     timeline: "On hold; Fall 2027 is the current target launch, subject to confirmation.",
     needs: "Confirm implementation readiness and restart timing.",
-    kpi: "Well-Being · Campus Climate"
+    kpi: "Well-Being · Campus Climate",
+    shortName: "Success360",
+    primaryKpi: "wellbeing",
+    studentNeed: "pathways",
+    strategy2030: "90% job placement",
+    primaryProposed: false,
+    statusGroup: "hold"
   },
   {
     n: "18",
@@ -574,7 +763,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Ongoing annual implementation and follow-up across the academic year.",
     needs: "Ongoing evaluation and coordination.",
-    kpi: "Well-Being · Utilization"
+    kpi: "Well-Being · Utilization",
+    shortName: "Wellness Assessment",
+    primaryKpi: "wellbeing",
+    studentNeed: "pathways",
+    strategy2030: "80% graduation",
+    primaryProposed: false,
+    statusGroup: "ontrack"
   },
   {
     n: "19",
@@ -586,7 +781,13 @@ const initiatives = [
     statusLabel: "On Hold",
     timeline: "On hold; integration timing to be confirmed.",
     needs: "Review next steps for curriculum integration.",
-    kpi: "Well-Being · Campus Climate"
+    kpi: "Well-Being · Campus Climate",
+    shortName: "QUEST",
+    primaryKpi: "wellbeing",
+    studentNeed: "belonging",
+    strategy2030: "College Town Magic",
+    primaryProposed: true,
+    statusGroup: "hold"
   },
   {
     n: "20",
@@ -598,7 +799,13 @@ const initiatives = [
     statusLabel: "Moved out of SH&W",
     timeline: "Informal badge first; formal certificate as long-term goal",
     needs: "Faculty Group/Task Force charge letter from Lori; Brittany as backup.",
-    kpi: "Culture of Care · Utilization"
+    kpi: "Culture of Care · Utilization",
+    shortName: "Durability Skills",
+    primaryKpi: "wellbeing",
+    studentNeed: "pathways",
+    strategy2030: "90% job placement",
+    primaryProposed: true,
+    statusGroup: "completed"
   },
   {
     n: "21",
@@ -610,7 +817,13 @@ const initiatives = [
     statusLabel: "Moved out of SH&W",
     timeline: "Pre-committee discussion phase",
     needs: "Address Jason's questions/concerns before committee convenes; staffing model; referral protocols.",
-    kpi: "Utilization · Culture of Care"
+    kpi: "Utilization · Culture of Care",
+    shortName: "Guided Service",
+    primaryKpi: "utilization",
+    studentNeed: "pathways",
+    strategy2030: "80% graduation",
+    primaryProposed: true,
+    statusGroup: "completed"
   },
   {
     n: "22",
@@ -622,7 +835,13 @@ const initiatives = [
     statusLabel: "In Progress",
     timeline: "Implementation in progress; continued development and refinement.",
     needs: "Ongoing partner coordination, review and alignment with University response processes.",
-    kpi: "Campus Climate · Culture of Care · All KPIs"
+    kpi: "Campus Climate · Culture of Care · All KPIs",
+    shortName: "Risk Mitigation",
+    primaryKpi: "climate",
+    studentNeed: "access",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: true,
+    statusGroup: "ontrack"
   },
   {
     n: "30",
@@ -634,7 +853,13 @@ const initiatives = [
     statusLabel: "In Progress",
     timeline: "Committee established; resource mapping and campus-wide plan development underway.",
     needs: "Partner alignment, review of communication guidance, resource coordination and development of a unified postvention framework.",
-    kpi: "Culture of Care · Campus Climate · Support Services Utilization"
+    kpi: "Culture of Care · Campus Climate · Support Services Utilization",
+    shortName: "Postvention",
+    primaryKpi: "care",
+    studentNeed: "access",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: true,
+    statusGroup: "ontrack"
   },
   {
     n: "24",
@@ -646,7 +871,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Review and development ongoing.",
     needs: "Continue alignment with approved University policies and applicable privacy requirements.",
-    kpi: "Culture of Care · Campus Climate · Utilization"
+    kpi: "Culture of Care · Campus Climate · Utilization",
+    shortName: "OGC Consent",
+    primaryKpi: "utilization",
+    studentNeed: "pathways",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: true,
+    statusGroup: "ontrack"
   },
   {
     n: "25",
@@ -658,7 +889,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Development and implementation work ongoing; revised schedule to be confirmed.",
     needs: "Continued cross-department coordination and evaluation.",
-    kpi: "Culture of Care · Well-Being · Campus Climate"
+    kpi: "Culture of Care · Well-Being · Campus Climate",
+    shortName: "Division Training",
+    primaryKpi: "care",
+    studentNeed: "access",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: true,
+    statusGroup: "ontrack"
   },
   {
     n: "26",
@@ -670,7 +907,13 @@ const initiatives = [
     statusLabel: "On Track",
     timeline: "Capacity assessment in progress.",
     needs: "Validated reporting and cross-department coordination.",
-    kpi: "All KPIs"
+    kpi: "All KPIs",
+    shortName: "Capacity Study",
+    primaryKpi: "utilization",
+    studentNeed: "access",
+    strategy2030: "40,000 students",
+    primaryProposed: true,
+    statusGroup: "ontrack"
   },
   {
     n: "31",
@@ -682,93 +925,123 @@ const initiatives = [
     statusLabel: "In Progress",
     timeline: "Upcoming coordination meeting planned for the week of December 7, 2026.",
     needs: "Confirm meeting outcomes and next steps.",
-    kpi: "Support Services Utilization · Culture of Care"
+    kpi: "Support Services Utilization · Culture of Care",
+    shortName: "HMHI Collaboration",
+    primaryKpi: "utilization",
+    studentNeed: "access",
+    strategy2030: "Promote Wellbeing",
+    primaryProposed: true,
+    statusGroup: "ontrack"
   }
 ];
 
 /* =====================================================================
    RENDERING
    ===================================================================== */
+
 const grid = document.getElementById('cards-grid');
 const countPill = document.getElementById('initiative-count');
-
-function renderCards(filter = 'all') {
-  grid.innerHTML = '';
-  let visible = 0;
-  initiatives.forEach((init) => {
-    const matches = filter === 'all' || init.status === filter;
-    if (!matches) return;
-    visible++;
-
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.dataset.status = init.status;
-    card.innerHTML = `
+const statusLabels = {completed:'Complete',ontrack:'On Track',hold:'On Hold',needsupdate:'Needs Update'};
+const needLabels = {pathways:'Creating Proactive & Personalized Pathways',belonging:'Revitalizing Engagement & Student Belonging',access:'Optimizing Health & Wellness Access'};
+const kpiLabels = {wellbeing:'Wellbeing Self-Perception',climate:'Campus Climate',care:'Culture of Care',utilization:'Utilization',allfour:'All four KPIs'};
+const options = {
+  status:[['all','All'],['completed','Complete'],['ontrack','On Track'],['hold','On Hold'],['needsupdate','Needs Update'],['moved','Moved out of SH&W']],
+  need:[['all','All'],['pathways','Pathways'],['belonging','Engagement & Belonging'],['access','Health & Wellness Access']],
+  kpi:[['all','All'],['wellbeing','Wellbeing'],['climate','Climate'],['care','Culture of Care'],['utilization','Utilization'],['allfour','All four']]
+};
+const filterNames = {status:'Status',need:'Student Need',kpi:'KPI'};
+const filters = {status:'all',need:'all',kpi:'all'};
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function matches(init, group, value) {
+  if(value==='all') return true;
+  if(group==='status') return value==='moved' ? init.status==='moved' : init.statusGroup===value;
+  return group==='need' ? init.studentNeed===value : init.primaryKpi===value;
+}
+function filtered(overrides={}) {
+  const selected={...filters,...overrides};
+  return initiatives.filter(init=>Object.keys(selected).every(group=>matches(init,group,selected[group])));
+}
+function statusText(init) {
+  return statusLabels[init.statusGroup]+(init.status==='progress'?' · In Progress':init.status==='moved'?' · Moved out of SH&W':'');
+}
+function renderSummary() {
+  const total=initiatives.length;
+  const counts=Object.fromEntries(Object.keys(statusLabels).map(s=>[s,initiatives.filter(i=>i.statusGroup===s).length]));
+  const tileData=[[counts.completed,'Complete or handed off','was 2 on Oct 21'],[counts.ontrack,'On track / in progress','was 0 rated'],[0,'At risk or off track','No such live status'],[counts.hold,'On hold by decision','was 2 paused']];
+  document.getElementById('alignment-stats').innerHTML=tileData.map(([n,label,sub])=>'<div class="alignment-stat"><strong>'+n+'</strong><span>'+escapeHTML(label)+'</span><small>'+escapeHTML(sub)+'</small></div>').join('');
+  document.getElementById('alignment-needs').textContent=counts.needsupdate===0?'No initiatives currently carry the Needs Update label.':counts.needsupdate+' initiative(s) need an update.';
+  const bars=[['Oct 21 baseline',[[2,'Complete','status-completed'],[17,'Active or in progress, not yet rated','baseline-unrated'],[6,'Planning','baseline-planning'],[2,'Paused','status-hold']]],['Dec 7 current portfolio',Object.entries(statusLabels).map(([s,label])=>[counts[s],label,'status-'+s])]];
+  document.getElementById('alignment-bars').innerHTML=bars.map(([label,parts])=>'<div class="history-row"><h3>'+label+'</h3><div class="history-bar" aria-hidden="true">'+parts.filter(p=>p[0]>0).map(([n,name,cls])=>'<span class="'+cls+'" style="flex-basis:'+(100*n/total)+'%"></span>').join('')+'</div><div class="history-labels">'+parts.map(([n,name,cls])=>'<span class="'+cls+'">'+n+' '+escapeHTML(name)+'</span>').join('')+'</div></div>').join('');
+  document.getElementById('sight-count').textContent=total+' initiatives';
+}
+function renderMap() {
+  const map=document.getElementById('alignment-map');
+  const cols=Object.keys(kpiLabels), rows=Object.keys(needLabels);
+  map.innerHTML='<caption style="position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;">Strategic initiatives by student need and primary KPI</caption><thead><tr><th scope="col">Student Need</th>'+cols.map(c=>'<th scope="col">'+escapeHTML(kpiLabels[c])+' ('+initiatives.filter(i=>i.primaryKpi===c).length+')</th>').join('')+'</tr></thead><tbody>'+rows.map(n=>'<tr><th scope="row">'+escapeHTML(needLabels[n])+' ('+initiatives.filter(i=>i.studentNeed===n).length+')</th>'+cols.map(k=>'<td>'+initiatives.filter(i=>i.studentNeed===n&&i.primaryKpi===k).map(i=>'<button type="button" class="alignment-chip status-'+i.statusGroup+'" data-initiative="'+i.n+'">'+escapeHTML(i.shortName)+(i.primaryProposed?' *':'')+'<small>'+escapeHTML(statusText(i))+'</small></button>').join('')+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  document.getElementById('map-legend').innerHTML=Object.entries(statusLabels).map(([k,v])=>'<span class="status-'+k+'">'+v+'</span>').join('');
+  map.querySelectorAll('.alignment-chip').forEach(b=>b.addEventListener('click',()=>{
+    Object.keys(filters).forEach(k=>filters[k]='all');render();
+    const card=document.getElementById('initiative-'+b.dataset.initiative);
+    if(card){card.focus({preventScroll:true});card.scrollIntoView({block:'center',behavior:'auto'});}
+  }));
+}
+function renderFilters() {
+  Object.entries(options).forEach(([group,items])=>{
+    const target=document.getElementById(group+'-filters');
+    target.innerHTML='<span class="filter-label">'+filterNames[group]+':</span>'+items.map(([v,label])=>'<button type="button" class="filter-btn'+(filters[group]===v?' active':'')+'" data-filter-group="'+group+'" data-filter="'+v+'" aria-pressed="'+(filters[group]===v)+'">'+escapeHTML(label)+' ('+filtered({[group]:v}).length+')</button>').join('');
+    target.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      filters[group]=b.dataset.filter;render();
+      const replacement=target.querySelector('[data-filter="'+filters[group]+'"]');if(replacement)replacement.focus({preventScroll:true});
+    }));
+  });
+}
+function renderCards() {
+  grid.innerHTML='';
+  const visible=filtered();
+  visible.forEach(init=>{
+    const card=document.createElement('div');
+    card.className='card'; card.id='initiative-'+init.n;card.dataset.status=init.statusGroup;card.tabIndex=0;
+    card.setAttribute('role','button');card.setAttribute('aria-label',init.name+' — '+statusText(init)+'. Flip for details.');card.setAttribute('aria-expanded','false');
+    card.innerHTML=`
       <div class="card-inner">
         <div class="card-front">
           <div class="card-num">${init.n}</div>
-          <div class="card-name">${init.name}</div>${init.scorecard ? '<div style="font-size:11px;font-weight:600;margin:6px 0;">Student Affairs · Optimize Health &amp; Wellness Access</div>' : ''}
-          <div class="card-overview">${init.overview}</div>
+          <div class="card-name">${escapeHTML(init.name)}</div>${init.scorecard ? '<div style="font-size:11px;font-weight:600;margin:6px 0;">Student Affairs · Optimize Health &amp; Wellness Access</div>' : ''}
+          <div class="card-overview">${escapeHTML(init.overview)}</div>
           <div class="card-meta">
-            <span class="status-badge status-${init.status}">${init.statusLabel}</span>
+            <span class="status-badge status-${init.statusGroup}">${escapeHTML(statusLabels[init.statusGroup])}</span>
             <span class="flip-hint">Click to flip ↻</span>
+            ${init.status==='progress'?'<span class="card-status-detail">Implementation: In Progress</span>':init.status==='moved'?'<span class="card-status-detail">Moved out of SH&amp;W</span>':''}
           </div>
         </div>
-        <div class="card-back">
-          <button class="card-back-close" aria-label="Flip back">×</button>
-          <h3>${init.name}</h3>
-          <div class="card-back-section">
-            <div class="card-back-label">Intended Goal</div>
-            <div class="card-back-text">${init.goal}</div>
-          </div>
-          <div class="card-back-section">
-            <div class="card-back-label">Key Components</div>
-            <div class="card-back-text">${init.components}</div>
-          </div>
-          <div class="card-back-section">
-            <div class="card-back-label">Timeline</div>
-            <div class="card-back-text">${init.timeline}</div>
-          </div>
-          <div class="card-back-section">
-            <div class="card-back-label">Key Needs</div>
-            <div class="card-back-text">${init.needs}</div>
-          </div>
-          <div class="card-back-section">
-            <div class="card-back-label">KPI Alignment</div>
-            <div class="card-back-text">${init.kpi}</div>
+        <div class="card-back" aria-hidden="true" inert>
+          <button class="card-back-close" aria-label="Flip back" tabindex="-1">×</button>
+          <h3>${escapeHTML(init.name)}</h3>
+          <div class="card-back-section"><div class="card-back-label">Intended Goal</div><div class="card-back-text">${escapeHTML(init.goal)}</div></div>
+          <div class="card-back-section"><div class="card-back-label">Key Components</div><div class="card-back-text">${escapeHTML(init.components)}</div></div>
+          <div class="card-back-section"><div class="card-back-label">Timeline</div><div class="card-back-text">${escapeHTML(init.timeline)}</div></div>
+          <div class="card-back-section"><div class="card-back-label">Key Needs</div><div class="card-back-text">${escapeHTML(init.needs)}</div></div>
+          <div class="card-back-section"><div class="card-back-label">KPI Alignment</div><div class="card-back-text">${escapeHTML(init.kpi || kpiLabels[init.primaryKpi]+(init.primaryProposed?' (proposed)':''))}</div>
+            <div class="alignment-tag"><strong>Primary KPI (map):</strong> ${escapeHTML(kpiLabels[init.primaryKpi])}${init.primaryProposed?' (proposed)':''}</div>
+            <div class="alignment-tag"><strong>Student Need:</strong> ${escapeHTML(needLabels[init.studentNeed])}</div>
+            <div class="alignment-tag"><strong>Strategy 2030:</strong> ${escapeHTML(init.strategy2030)}</div>
           </div>
         </div>
       </div>`;
-
-    // Click anywhere on card to flip (except close button which has its own handler)
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.card-back-close')) {
-        card.classList.remove('flipped');
-        e.stopPropagation();
-        return;
-      }
-      card.classList.toggle('flipped');
-    });
-
+    const front=card.querySelector('.card-front'),back=card.querySelector('.card-back'),close=card.querySelector('.card-back-close');
+    function flip(value) {
+      card.classList.toggle('flipped',value);card.setAttribute('aria-expanded',String(value));front.setAttribute('aria-hidden',String(value));back.setAttribute('aria-hidden',String(!value));back.inert=!value;close.tabIndex=value?0:-1;
+    }
+    card.addEventListener('click',e=>{if(e.target.closest('.card-back-close')){flip(false);card.focus({preventScroll:true});e.stopPropagation();return;}flip(!card.classList.contains('flipped'));});
+    card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(!card.classList.contains('flipped'));}else if(e.key==='Escape'&&card.classList.contains('flipped')){flip(false);card.focus({preventScroll:true});}});
     grid.appendChild(card);
   });
-
-  countPill.textContent = visible === initiatives.length
-    ? `${visible} Initiatives`
-    : `${visible} of ${initiatives.length} Initiatives`;
+  if(!visible.length) grid.innerHTML='<p class="no-results">No initiatives match these filters. Choose All in one or more filters.</p>';
+  countPill.textContent=visible.length===initiatives.length?visible.length+' Initiatives':visible.length+' of '+initiatives.length+' Initiatives';
 }
+function render(){renderFilters();renderCards();}
+renderSummary();renderMap();render();
 
-// Filter buttons
-document.querySelectorAll('.filter-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderCards(btn.dataset.filter);
-  });
-});
-
-// Initial render
-renderCards();
 </script>
 
 </body>
